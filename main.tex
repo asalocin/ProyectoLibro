@@ -1,0 +1,1066 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\setlength{\parskip}{0.7em}
+\setlength{\parindent}{0pt}
+
+\newtheorem{definition}{Definición}
+\newtheorem{proposition}{Proposición}
+\newtheorem{theorem}{Teorema}
+\newtheorem{remark}{Observación}
+\newtheorem{example}{Ejemplo}
+
+\title{\textbf{Cómo una medida define una integral}\\
+\large y por qué en probabilidad eso da la esperanza}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{tcolorbox}[colback=blue!4!white,colframe=blue!60!black,title=Pregunta central]
+En teoría de la medida, una medida $\mu$ no toma puntos como entrada: toma \emph{conjuntos medibles}.  
+Entonces, ¿cómo es posible que a partir de una medida $\mu$ se defina una integral
+\[
+\int_\Omega f\,d\mu,
+\]
+que parece integrar una \emph{función}?
+\end{tcolorbox}
+
+\section*{Plan de la explicación}
+
+La estrategia global es la siguiente:
+
+\begin{enumerate}[label=\arabic*.]
+    \item Recordar qué es una medida y qué información contiene.
+    \item Explicar por qué la integral se define primero para funciones indicadoras.
+    \item Extender la definición a funciones simples.
+    \item Pasar de funciones simples a funciones medibles positivas por aproximación.
+    \item Extender finalmente a funciones con signo.
+    \item Aplicar esto al caso probabilístico, donde $\mu=P$ y la integral es la esperanza.
+    \item Ver un ejemplo continuo donde no se puede usar sumatoria sobre puntos.
+\end{enumerate}
+
+\begin{tcolorbox}[colback=green!4!white,colframe=green!50!black,title=Idea madre]
+Una medida sabe medir \emph{conjuntos}.  
+Una función medible puede aproximarse por combinaciones de indicadoras de conjuntos medibles.  
+Por eso, saber medir conjuntos basta para definir la integral de funciones.
+\end{tcolorbox}
+
+\section{Qué sabe hacer una medida}
+
+Sea $(\Omega,\mathcal F)$ un espacio medible. Una medida es una aplicación
+\[
+\mu:\mathcal F\to[0,\infty]
+\]
+tal que:
+\begin{enumerate}[label=(\roman*)]
+    \item $\mu(\varnothing)=0$,
+    \item si $(A_n)_{n\ge1}$ son disjuntos dos a dos, entonces
+    \[
+    \mu\Bigl(\bigcup_{n=1}^{\infty}A_n\Bigr)=\sum_{n=1}^{\infty}\mu(A_n).
+    \]
+\end{enumerate}
+
+\textbf{Punto crucial:} la medida $\mu$ no toma puntos $\omega\in\Omega$.  
+Toma conjuntos medibles $A\in\mathcal F$.
+
+Por eso, al principio parece misterioso que a partir de $\mu$ se pueda construir una integral de funciones.
+
+\section{Primer paso: integrar funciones indicadoras}
+
+La función más simple posible es la indicadora de un conjunto medible $A\in\mathcal F$:
+\[
+\mathbf 1_A(\omega)=
+\begin{cases}
+1,& \omega\in A,\\
+0,& \omega\notin A.
+\end{cases}
+\]
+
+Aquí la definición natural es:
+\[
+\int_\Omega \mathbf 1_A\,d\mu := \mu(A).
+\]
+
+\subsection*{Por qué esta definición tiene sentido}
+La función $\mathbf 1_A$ vale $1$ exactamente sobre $A$ y vale $0$ fuera de $A$.  
+Integrarla debería dar el ``tamaño'' del conjunto donde la función está encendida.  
+Ese tamaño es justamente $\mu(A)$.
+
+\begin{tcolorbox}[colback=yellow!4!white,colframe=yellow!50!black,title=Primera intuición]
+La integral de una indicadora no es más que la medida del conjunto que la indicadora detecta.
+\[
+\int \mathbf 1_A\,d\mu=\mu(A).
+\]
+\end{tcolorbox}
+
+\section{Segundo paso: integrar funciones simples}
+
+Una función simple positiva es una función de la forma
+\[
+s=\sum_{i=1}^n a_i\,\mathbf 1_{A_i},
+\qquad a_i\ge 0,\quad A_i\in\mathcal F.
+\]
+
+Es conveniente pensar que los conjuntos $A_i$ son disjuntos dos a dos. Entonces $s$ toma solo un número finito de valores, y en cada bloque $A_i$ vale exactamente $a_i$.
+
+La definición es:
+\[
+\int_\Omega s\,d\mu := \sum_{i=1}^n a_i\,\mu(A_i).
+\]
+
+\subsection*{Interpretación}
+Si una función vale:
+\begin{itemize}
+    \item $a_1$ en el conjunto $A_1$,
+    \item $a_2$ en el conjunto $A_2$,
+    \item \(\dots\)
+    \item $a_n$ en el conjunto $A_n$,
+\end{itemize}
+entonces su integral es la suma
+\[
+a_1\mu(A_1)+a_2\mu(A_2)+\cdots+a_n\mu(A_n).
+\]
+
+Es decir: \emph{valor} $\times$ \emph{masa del lugar donde vale ese valor}.
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=black,title=La idea de Lebesgue para funciones simples]
+La integral no se construye sumando sobre puntos, sino sumando sobre \emph{regiones} donde la función toma ciertos valores.
+\end{tcolorbox}
+
+\section{Por qué esto ya contiene la idea general}
+
+Las funciones simples son las piezas básicas.  
+Toda la teoría de la integral de Lebesgue consiste en extender esta construcción a funciones más generales por aproximación.
+
+La razón es que una función medible cualquiera puede aproximarse por funciones simples cada vez más finas.
+
+\section{Tercer paso: funciones medibles positivas}
+
+Sea \(f:\Omega\to[0,\infty]\) una función medible.
+
+Como en general \(f\) no es simple, se la aproxima desde abajo por funciones simples positivas.  
+Esto significa construir funciones simples \(s_n\) tales que:
+\[
+0\le s_n\le f
+\qquad\text{y}\qquad
+s_n(\omega)\uparrow f(\omega)\quad \text{para todo }\omega\in\Omega.
+\]
+
+Entonces se define
+\[
+\int_\Omega f\,d\mu
+:=
+\sup\left\{
+\int_\Omega s\,d\mu:\ 0\le s\le f,\ s\text{ simple}
+\right\}.
+\]
+
+Equivalentemente, si \(s_n\uparrow f\), entonces
+\[
+\int_\Omega f\,d\mu=\lim_{n\to\infty}\int_\Omega s_n\,d\mu.
+\]
+
+\subsection*{Qué está pasando conceptualmente}
+No sabemos integrar directamente la función complicada \(f\).  
+Pero sí sabemos integrar escalones.  
+Entonces reemplazamos \(f\) por escalones cada vez más finos, calculamos sus integrales, y tomamos el límite.
+
+\begin{tcolorbox}[colback=green!3!white,colframe=green!50!black,title=Aquí está el corazón]
+La integral de Lebesgue de \(f\ge0\) es el mejor valor que se puede obtener aproximando \(f\) por debajo mediante funciones simples.
+\end{tcolorbox}
+
+\section{Cuarto paso: funciones con signo}
+
+Si \(f\) puede tomar valores positivos y negativos, definimos:
+\[
+f^+ := \max\{f,0\},\qquad f^- := \max\{-f,0\}.
+\]
+
+Entonces:
+\[
+f=f^+-f^-,
+\qquad |f|=f^++f^-.
+\]
+
+Como \(f^+\ge0\) y \(f^-\ge0\), ya sabemos integrar ambas. Definimos
+\[
+\int_\Omega f\,d\mu
+:=
+\int_\Omega f^+\,d\mu-\int_\Omega f^-\,d\mu,
+\]
+si esta diferencia tiene sentido.
+
+Se dice que \(f\) es integrable si
+\[
+\int_\Omega |f|\,d\mu<\infty.
+\]
+
+\section{Por qué una medida basta para definir toda esta teoría}
+
+Esta es la respuesta profunda a la pregunta inicial.
+
+\begin{tcolorbox}[colback=red!4!white,colframe=red!60!black,title=Respuesta conceptual]
+Una medida basta para definir una integral porque:
+\begin{enumerate}[label=(\alph*)]
+    \item sabe medir conjuntos medibles;
+    \item una indicadora es la función asociada a un conjunto medible;
+    \item una función simple es una combinación lineal finita de indicadoras;
+    \item una función positiva medible puede aproximarse por funciones simples;
+    \item una función con signo se descompone en parte positiva y negativa.
+\end{enumerate}
+\end{tcolorbox}
+
+Así, \emph{toda} la construcción de la integral descansa en la capacidad de la medida para asignar masa a conjuntos.
+
+\section{Otra intuición importante: la función vista por capas}
+
+Hay una forma muy útil de pensar una función positiva \(f\): no como una lista de valores punto a punto, sino como una superposición de capas.
+
+Para cada nivel \(t\ge0\), considera el conjunto
+\[
+\{\omega\in\Omega:\ f(\omega)>t\}.
+\]
+
+Ese conjunto es medible si \(f\) es medible.  
+La medida \(\mu\) puede asignarle tamaño:
+\[
+\mu(\{f>t\}).
+\]
+
+Entonces la integral puede pensarse como una acumulación de todas esas capas.
+
+De hecho, para \(f\ge0\), se tiene la fórmula:
+\[
+\int_\Omega f\,d\mu
+=
+\int_0^\infty \mu(\{\omega:\ f(\omega)>t\})\,dt.
+\]
+
+\subsection*{Moral}
+Para integrar \(f\), basta saber cuánto mide el conjunto donde \(f\) supera cada nivel \(t\).  
+Y eso lo da la medida.
+
+\section{Paso al caso probabilístico}
+
+Ahora toma una medida especial: una \textbf{medida de probabilidad} \(P\) sobre \((\Omega,\mathcal F)\). Es decir,
+\[
+P(\Omega)=1.
+\]
+
+Si \(X:\Omega\to\mathbb R\) es una variable aleatoria integrable, entonces su esperanza se define por
+\[
+\mathbb E[X]:=\int_\Omega X\,dP.
+\]
+
+\subsection*{Qué significa esto}
+No es una idea distinta de la integral de Lebesgue.  
+Es exactamente la misma construcción, solo que la medida ahora se interpreta probabilísticamente.
+
+\begin{itemize}
+    \item \(\mu(A)\) significaba ``tamaño'' del conjunto \(A\),
+    \item \(P(A)\) significa ``probabilidad'' del evento \(A\).
+\end{itemize}
+
+Entonces:
+\[
+\mathbb E[X]=\int_\Omega X\,dP
+\]
+es la integral de la función \(X\) respecto de la medida de probabilidad \(P\).
+
+\begin{tcolorbox}[colback=blue!4!white,colframe=blue!60!black,title=Interpretación probabilística]
+La esperanza es el promedio teórico de \(X\), entendido rigurosamente como integral de Lebesgue respecto de la probabilidad \(P\).
+\end{tcolorbox}
+
+\section{Caso finito: por qué ahí parece una suma}
+
+Si \(\Omega=\{\omega_1,\dots,\omega_n\}\), entonces toda función \(f:\Omega\to\mathbb R\) puede escribirse como
+\[
+f=\sum_{i=1}^n f(\omega_i)\,\mathbf 1_{\{\omega_i\}}.
+\]
+
+Por tanto,
+\[
+\int_\Omega f\,d\mu
+=
+\sum_{i=1}^n f(\omega_i)\,\mu(\{\omega_i\}).
+\]
+
+En particular, si \(\mu=P\) es una probabilidad,
+\[
+\mathbb E[X]=\sum_{i=1}^n X(\omega_i)\,P(\{\omega_i\}).
+\]
+
+Eso explica por qué en cursos elementales la esperanza aparece primero como sumatoria: el caso finito es un caso particular de la teoría general.
+
+\section{Ejemplo continuo donde NO sirve la sumatoria}
+
+Ahora veamos un caso verdaderamente continuo.
+
+\begin{example}[Espacio continuo con medida uniforme]
+Sea
+\[
+\Omega=[0,1],\qquad \mathcal F=\mathcal B([0,1]),
+\]
+y sea \(P\) la medida de Lebesgue restringida a \([0,1]\).  
+Esto corresponde a la distribución uniforme en \([0,1]\).
+
+Define
+\[
+X(\omega)=\omega.
+\]
+
+Entonces la esperanza es
+\[
+\mathbb E[X]=\int_{[0,1]} \omega\,dP(\omega).
+\]
+
+Como \(P\) es la medida uniforme,
+\[
+\mathbb E[X]=\int_0^1 x\,dx=\frac12.
+\]
+\end{example}
+
+\subsection*{Por qué aquí no sirve una sumatoria sobre puntos}
+Para cada \(\omega\in[0,1]\),
+\[
+P(\{\omega\})=0.
+\]
+
+Es decir, cada punto individual tiene probabilidad cero.  
+Por lo tanto, no puedes reconstruir la esperanza con una fórmula del tipo
+\[
+\sum_{\omega\in[0,1]} X(\omega)\,P(\{\omega\}),
+\]
+porque:
+\begin{itemize}
+    \item el índice \([0,1]\) no es numerable;
+    \item cada término puntual sería cero;
+    \item y esa expresión no define correctamente la integral.
+\end{itemize}
+
+La masa no está concentrada en puntos: está distribuida sobre intervalos y, en general, sobre conjuntos medibles.
+
+\begin{tcolorbox}[colback=yellow!4!white,colframe=yellow!50!black,title=Lección del ejemplo continuo]
+En un modelo continuo, la probabilidad de cada punto puede ser cero y, aun así, el conjunto total tener probabilidad \(1\).  
+Por eso la integral no puede construirse sumando masas puntuales: debe construirse usando la medida de conjuntos.
+\end{tcolorbox}
+
+\section{Cómo se aproxima en este ejemplo por funciones simples}
+
+Considera de nuevo \(X(\omega)=\omega\) en \([0,1]\).  
+Definimos una sucesión de funciones simples:
+\[
+s_n(\omega)=\frac{k}{2^n}
+\qquad\text{si}\qquad
+\omega\in\left[\frac{k}{2^n},\frac{k+1}{2^n}\right),
+\quad k=0,\dots,2^n-1.
+\]
+
+Entonces:
+\begin{itemize}
+    \item \(s_n\) es simple,
+    \item \(0\le s_n\le X\),
+    \item \(s_n(\omega)\uparrow X(\omega)\) para todo \(\omega\in[0,1]\).
+\end{itemize}
+
+Su integral es
+\[
+\int_0^1 s_n\,dP
+=
+\sum_{k=0}^{2^n-1}\frac{k}{2^n}\,
+P\left(\left[\frac{k}{2^n},\frac{k+1}{2^n}\right)\right).
+\]
+
+Como cada intervalo tiene medida
+\[
+P\left(\left[\frac{k}{2^n},\frac{k+1}{2^n}\right)\right)=\frac{1}{2^n},
+\]
+obtenemos
+\[
+\int_0^1 s_n\,dP
+=
+\sum_{k=0}^{2^n-1}\frac{k}{2^n}\cdot\frac{1}{2^n}
+=
+\frac{1}{2^{2n}}\sum_{k=0}^{2^n-1}k.
+\]
+
+Usando
+\[
+\sum_{k=0}^{m-1}k=\frac{m(m-1)}{2},
+\qquad m=2^n,
+\]
+se concluye
+\[
+\int_0^1 s_n\,dP
+=
+\frac12\left(1-\frac{1}{2^n}\right).
+\]
+
+Tomando límite:
+\[
+\int_0^1 X\,dP
+=
+\lim_{n\to\infty}\int_0^1 s_n\,dP
+=
+\frac12.
+\]
+
+\subsection*{Qué enseña esta construcción}
+Aquí sí aparece una sumatoria, pero \emph{no} sobre puntos.  
+La sumatoria es sobre bloques o intervalos, es decir, sobre los conjuntos donde la función simple es constante.
+
+Ese es el mecanismo correcto:
+\[
+\text{valor del escalón} \times \text{medida del bloque}.
+\]
+
+\section{Resumen conceptual final}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=black,title=Resumen en cadena lógica]
+\[
+\mu \text{ mide conjuntos}
+\]
+\[
+\mathbf 1_A \text{ detecta un conjunto }A
+\]
+\[
+\int \mathbf 1_A\,d\mu := \mu(A)
+\]
+\[
+\text{función simple}=\sum a_i\mathbf 1_{A_i}
+\]
+\[
+\int \sum a_i\mathbf 1_{A_i}\,d\mu = \sum a_i\mu(A_i)
+\]
+\[
+\text{función positiva medible} \approx \text{funciones simples}
+\]
+\[
+\text{función con signo}=f^+-f^-
+\]
+\[
+\Rightarrow \int f\,d\mu \text{ queda definida.}
+\]
+\end{tcolorbox}
+
+Cuando \(\mu=P\) es una medida de probabilidad, esta integral se llama esperanza:
+\[
+\mathbb E[X]=\int_\Omega X\,dP.
+\]
+
+\section{Qué deberías haber entendido al terminar}
+
+Después de leer esta nota, la idea es que puedas decir con seguridad:
+
+\begin{enumerate}[label=\arabic*.]
+    \item Una medida no toma puntos; toma conjuntos medibles.
+    \item La integral se define primero en indicadoras, luego en funciones simples.
+    \item Toda función medible positiva se aproxima por funciones simples.
+    \item Por eso una medida basta para definir una integral.
+    \item En probabilidad, la esperanza no es otra cosa que la integral respecto de \(P\).
+    \item En el caso continuo, no se puede usar sumatoria sobre puntos, porque los puntos suelen tener probabilidad cero.
+\end{enumerate}
+
+\begin{center}
+\textbf{Eso es exactamente la base teórica de } \(\displaystyle \mathbb E[X]=\int_\Omega X\,dP.\)
+\end{center}
+
+
+\maketitle
+
+\begin{tcolorbox}[colback=blue!4!white,colframe=blue!60!black,title=Idea central]
+El teorema del transporte dice que si \(X:\Omega\to E\) es una variable aleatoria, entonces integrar una función de \(X\) sobre \(\Omega\) es lo mismo que integrar esa función directamente sobre el espacio de valores \(E\), usando la ley de \(X\).
+
+Formalmente:
+\[
+\int_\Omega g(X(\omega))\,dP(\omega)=\int_E g(x)\,dP_X(x).
+\]
+
+
+Este resultado explica por qué la \textbf{ley} de \(X\) contiene toda la información necesaria para calcular esperanzas y momentos de funciones de \(X\).
+\end{tcolorbox}
+
+\section*{Plan de la nota}
+
+La estrategia será:
+
+\begin{enumerate}[label=\arabic*.]
+    \item Recordar en qué espacios viven los objetos.
+    \item Definir el \textbf{pushforward} de una medida.
+    \item Explicar por qué la ley de una variable aleatoria es un pushforward.
+    \item Enunciar y demostrar el teorema del transporte.
+    \item Aclarar cuándo las integrales están bien definidas.
+    \item Conectar el transporte con \(L^1\), \(L^p\), y especialmente \(L^2\).
+    \item Cerrar con ejemplos e intuiciones.
+\end{enumerate}
+
+\section{Los dos mundos: \(\Omega\) y \(E\)}
+
+Partimos con un espacio de probabilidad
+\[
+(\Omega,\mathcal F,P),
+\]
+y una función medible
+\[
+X:\Omega\to E,
+\]
+donde \((E,\mathcal E)\) es otro espacio medible.
+
+Hay que distinguir con mucha claridad los dos espacios:
+
+\subsection*{Mundo 1: el espacio original}
+\[
+(\Omega,\mathcal F,P).
+\]
+Aquí viven los resultados elementales \(\omega\).  
+La probabilidad original \(P\) está definida sobre eventos de \(\Omega\).
+
+\subsection*{Mundo 2: el espacio de valores}
+\[
+(E,\mathcal E).
+\]
+Aquí viven los valores \(x=X(\omega)\).  
+Si \(E=\mathbb R\), estos son los valores numéricos de la variable aleatoria.
+
+La función \(X\) conecta ambos mundos:
+\[
+\omega \longmapsto X(\omega).
+\]
+
+\begin{tcolorbox}[colback=green!4!white,colframe=green!50!black,title=Lectura conceptual]
+El espacio \(\Omega\) describe el experimento subyacente.  
+El espacio \(E\) describe lo que la variable aleatoria \emph{extrae} o \emph{observa} de ese experimento.
+\end{tcolorbox}
+
+\section{Pushforward de una medida}
+
+\begin{definition}
+Sea \((\Omega,\mathcal F)\) un espacio medible, sea \((E,\mathcal E)\) otro espacio medible, sea \(\mu\) una medida sobre \((\Omega,\mathcal F)\), y sea \(T:\Omega\to E\) una función medible.
+
+La \textbf{medida imagen} o \textbf{pushforward} de \(\mu\) por \(T\) es la medida sobre \((E,\mathcal E)\) definida por
+\[
+T_\#\mu(A):=\mu(T^{-1}(A)),
+\qquad A\in\mathcal E.
+\]
+\end{definition}
+
+También se escribe
+\[
+T_\#\mu=\mu\circ T^{-1}.
+\]
+
+\subsection*{Interpretación}
+La medida \(T_\#\mu\) es la masa que se obtiene al \emph{empujar} la masa original de \(\Omega\) a través del mapa \(T\).
+
+En otras palabras, la masa que cae en un conjunto \(A\subseteq E\) es la masa original de todos los puntos \(\omega\in\Omega\) tales que \(T(\omega)\in A\):
+\[
+T_\#\mu(A)=\mu(\{\omega\in\Omega:\ T(\omega)\in A\}).
+\]
+
+\begin{tcolorbox}[colback=yellow!4!white,colframe=yellow!50!black,title=Intuición]
+El pushforward no inventa masa nueva.  
+Solo redistribuye en \(E\) la masa que ya existía en \(\Omega\), según cómo el mapa \(T\) manda puntos de un lado al otro.
+\end{tcolorbox}
+
+\section{La ley de una variable aleatoria como pushforward}
+
+En probabilidad, tomamos \(T=X\) y \(\mu=P\). Entonces:
+
+\begin{definition}
+La \textbf{ley} o \textbf{distribución} de una variable aleatoria \(X:\Omega\to E\) es la medida
+\[
+P_X:=X_\#P
+\]
+sobre \((E,\mathcal E)\), definida por
+\[
+P_X(A)=P(X^{-1}(A))=P(X\in A),
+\qquad A\in\mathcal E.
+\]
+\end{definition}
+
+Así, la ley de \(X\) no es otra cosa que la probabilidad original transportada desde \(\Omega\) al espacio de valores \(E\).
+
+\begin{remark}
+Si \(E=\mathbb R\), entonces \(P_X\) es una medida de probabilidad sobre
+\[
+(\mathbb R,\mathcal B(\mathbb R)).
+\]
+\end{remark}
+
+\subsection*{Interpretación en probabilidad}
+La ley de \(X\) responde preguntas del tipo:
+\[
+P_X(A)=P(X\in A).
+\]
+Es decir, mide qué tan probable es que el valor observado de \(X\) caiga en un conjunto \(A\subseteq E\).
+
+\subsection*{Interpretación en inferencia}
+En inferencia estadística esto aparece todo el tiempo: si tienes una variable observable \(Y\) y una transformación \(T(Y)\), la distribución de \(T(Y)\) es el pushforward de la distribución de \(Y\) por \(T\).
+
+Por ejemplo:
+\begin{itemize}
+    \item la distribución de la media muestral,
+    \item la distribución de una varianza muestral,
+    \item la distribución de un estadístico,
+    \item la distribución inducida por una transformación \(g(X)\),
+\end{itemize}
+todas se obtienen por pushforward.
+
+\section{Enunciado del teorema del transporte}
+
+\begin{theorem}[Teorema del transporte]
+Sea \(X:(\Omega,\mathcal F,P)\to(E,\mathcal E)\) una función medible, y sea \(P_X=X_\#P\) su medida imagen. Entonces, para toda función medible \(g:E\to\mathbb R\), se tiene
+\[
+\int_\Omega g(X(\omega))\,dP(\omega)=\int_E g(x)\,dP_X(x),
+\]
+siempre que \(g\ge0\), o más generalmente siempre que una de estas expresiones tenga sentido como integral absoluta finita.
+\end{theorem}
+
+\subsection*{Forma probabilística típica}
+Si \(E=\mathbb R\), entonces
+\[
+\int_\Omega g(X)\,dP=\int_{\mathbb R} g(x)\,dP_X(x).
+\]
+
+En particular, tomando \(g(x)=x\), se obtiene:
+\[
+E[X]=\int_\Omega X\,dP=\int_{\mathbb R}x\,dP_X(x).
+\]
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=black,title=Moral]
+Integrar una función de \(X\) sobre \(\Omega\) equivale a integrar esa misma función sobre los valores de \(X\), usando la ley de \(X\).
+\end{tcolorbox}
+
+\section{Qué dice realmente el teorema}
+
+En el lado izquierdo:
+\[
+\int_\Omega g(X(\omega))\,dP(\omega)
+\]
+estás trabajando en el espacio original \(\Omega\). Tomas cada resultado \(\omega\), calculas \(X(\omega)\), luego aplicas \(g\), y finalmente promedias usando \(P\).
+
+En el lado derecho:
+\[
+\int_E g(x)\,dP_X(x)
+\]
+ya no trabajas en \(\Omega\), sino directamente en el espacio de valores \(E\). Tomas la ley de \(X\), y promedias \(g\) directamente con respecto a esa ley.
+
+El teorema dice que ambas maneras de calcular la misma cantidad son equivalentes.
+
+\section{Demostración: estrategia global}
+
+La prueba sigue la estructura típica de teoría de la medida:
+
+\begin{enumerate}[label=\arabic*.]
+    \item se demuestra para funciones indicadoras;
+    \item se extiende a funciones simples;
+    \item se extiende a funciones medibles no negativas por convergencia monótona;
+    \item se extiende a funciones integrables con signo separando parte positiva y negativa.
+\end{enumerate}
+
+\section{Prueba para funciones indicadoras}
+
+Sea \(A\in\mathcal E\) y toma
+\[
+g=\mathbf 1_A.
+\]
+
+Entonces
+\[
+g(X(\omega))=\mathbf 1_A(X(\omega)).
+\]
+
+Pero esta función es exactamente la indicadora del conjunto \(X^{-1}(A)\):
+\[
+\mathbf 1_A(X(\omega))=\mathbf 1_{X^{-1}(A)}(\omega).
+\]
+
+Por tanto,
+\[
+\int_\Omega \mathbf 1_A(X(\omega))\,dP(\omega)
+=
+\int_\Omega \mathbf 1_{X^{-1}(A)}\,dP
+=
+P(X^{-1}(A)).
+\]
+
+Por definición de pushforward,
+\[
+P(X^{-1}(A))=P_X(A).
+\]
+
+Y por definición de integral de una indicadora respecto de \(P_X\),
+\[
+P_X(A)=\int_E \mathbf 1_A(x)\,dP_X(x).
+\]
+
+Luego,
+\[
+\int_\Omega \mathbf 1_A(X)\,dP=\int_E \mathbf 1_A\,dP_X.
+\]
+
+\section{Prueba para funciones simples}
+
+Sea ahora
+\[
+g=\sum_{i=1}^n a_i\,\mathbf 1_{A_i},
+\qquad a_i\ge0,\ A_i\in\mathcal E.
+\]
+
+Entonces
+\[
+g\circ X
+=
+\sum_{i=1}^n a_i\,\mathbf 1_{A_i}(X)
+=
+\sum_{i=1}^n a_i\,\mathbf 1_{X^{-1}(A_i)}.
+\]
+
+Integrando,
+\[
+\int_\Omega g(X)\,dP
+=
+\sum_{i=1}^n a_i\,P(X^{-1}(A_i)).
+\]
+
+Usando la definición de \(P_X\),
+\[
+P(X^{-1}(A_i))=P_X(A_i),
+\]
+y por tanto
+\[
+\int_\Omega g(X)\,dP
+=
+\sum_{i=1}^n a_i\,P_X(A_i)
+=
+\int_E g\,dP_X.
+\]
+
+\section{Prueba para funciones no negativas}
+
+Sea \(g:E\to[0,\infty]\) medible.  
+Tomamos una sucesión de funciones simples \(g_n\) tales que
+\[
+g_n\uparrow g.
+\]
+
+Entonces
+\[
+g_n(X)\uparrow g(X).
+\]
+
+Por el teorema de convergencia monótona:
+\[
+\int_\Omega g(X)\,dP
+=
+\lim_{n\to\infty}\int_\Omega g_n(X)\,dP.
+\]
+
+Pero ya sabemos por el caso simple que
+\[
+\int_\Omega g_n(X)\,dP=\int_E g_n\,dP_X.
+\]
+
+Aplicando nuevamente convergencia monótona:
+\[
+\lim_{n\to\infty}\int_E g_n\,dP_X=\int_E g\,dP_X.
+\]
+
+Concluimos:
+\[
+\int_\Omega g(X)\,dP=\int_E g\,dP_X.
+\]
+
+\section{Prueba para funciones integrables con signo}
+
+Sea \(g:E\to\mathbb R\) medible e integrable. Escribimos
+\[
+g=g^+-g^-,
+\]
+donde
+\[
+g^+=\max(g,0),\qquad g^-=\max(-g,0).
+\]
+
+Entonces
+\[
+g(X)=g^+(X)-g^-(X).
+\]
+
+Como \(g^+\ge0\) y \(g^-\ge0\), aplicamos el caso anterior:
+\[
+\int_\Omega g^+(X)\,dP=\int_E g^+\,dP_X,
+\qquad
+\int_\Omega g^-(X)\,dP=\int_E g^-\,dP_X.
+\]
+
+Restando:
+\[
+\int_\Omega g(X)\,dP=\int_E g\,dP_X.
+\]
+
+\section{Dónde está bien definida la igualdad}
+
+Esta pregunta es muy importante.
+
+La igualdad
+\[
+\int_\Omega g(X)\,dP=\int_E g\,dP_X
+\]
+está bien definida en dos contextos principales.
+
+\subsection*{Caso 1: \(g\ge0\)}
+Si \(g\) es medible y no negativa, entonces ambas integrales están bien definidas como elementos de \([0,\infty]\).  
+Pueden ser infinitas, pero tienen sentido.
+
+\subsection*{Caso 2: \(g\in L^1(P_X)\)}
+Si
+\[
+\int_E |g|\,dP_X<\infty,
+\]
+entonces \(g\) es integrable respecto de \(P_X\), y además
+\[
+\int_\Omega |g(X)|\,dP=\int_E |g|\,dP_X<\infty.
+\]
+
+Por tanto, \(g(X)\in L^1(P)\), y ambas integrales son finitas.
+
+\begin{corollary}
+Para una función medible \(g:E\to\mathbb R\),
+\[
+g\in L^1(P_X)
+\quad\Longleftrightarrow\quad
+g\circ X\in L^1(P).
+\]
+\end{corollary}
+
+\section{El caso de la esperanza}
+
+Tomando \(E=\mathbb R\) y \(g(x)=x\), el teorema del transporte da:
+\[
+E[X]=\int_\Omega X\,dP=\int_{\mathbb R}x\,dP_X(x),
+\]
+siempre que \(X\in L^1(P)\).
+
+Esto explica la frase:
+
+\begin{center}
+\textit{La esperanza es la integral de la función identidad respecto de la ley de \(X\).}
+\end{center}
+
+De hecho, si \(\mathrm{id}(x)=x\), entonces
+\[
+E[X]=\int_{\mathbb R}\mathrm{id}(x)\,dP_X(x).
+\]
+
+\section{Conexión con \(L^p\)}
+
+Para \(1\le p<\infty\), definimos
+\[
+L^p(P):=\left\{Y:\Omega\to\mathbb R \text{ medible }:\ \int_\Omega |Y|^p\,dP<\infty\right\}.
+\]
+
+La norma \(L^p\) es
+\[
+\|Y\|_p:=\left(\int_\Omega |Y|^p\,dP\right)^{1/p}.
+\]
+
+\subsection*{Interpretación probabilística}
+\begin{itemize}
+    \item \(Y\in L^1(P)\) significa que \(E[|Y|]<\infty\);
+    \item \(Y\in L^2(P)\) significa que \(E[Y^2]<\infty\);
+    \item más generalmente, \(Y\in L^p(P)\) significa que el momento \(p\)-ésimo absoluto es finito.
+\end{itemize}
+
+\section{El transporte y los espacios \(L^p\)}
+
+Aplicando el teorema del transporte a \(g(x)=|g(x)|^p\), obtenemos:
+
+\[
+\int_\Omega |g(X)|^p\,dP
+=
+\int_E |g(x)|^p\,dP_X(x).
+\]
+
+De aquí se deduce:
+
+\begin{corollary}
+Para \(1\le p<\infty\),
+\[
+g\in L^p(P_X)
+\quad\Longleftrightarrow\quad
+g\circ X\in L^p(P).
+\]
+Además,
+\[
+\|g\circ X\|_{L^p(P)}=\|g\|_{L^p(P_X)}.
+\]
+\end{corollary}
+
+\subsection*{Moral}
+El teorema del transporte no solo conserva la integral: también conserva la pertenencia a \(L^p\) y la norma \(L^p\).
+
+\section{Por qué \(L^2\) es especial}
+
+El caso \(p=2\) tiene una importancia extraordinaria.
+
+Si \(Y,Z\in L^2(P)\), podemos definir
+\[
+\langle Y,Z\rangle := E[YZ]=\int_\Omega YZ\,dP.
+\]
+
+Esto es un producto interno, y la norma inducida es
+\[
+\|Y\|_2=\sqrt{E[Y^2]}.
+\]
+
+Por eso, \(L^2(P)\) no es solo un espacio normado: es un \textbf{espacio de Hilbert}.
+
+\subsection*{Consecuencias}
+Esto permite hablar de:
+\begin{itemize}
+    \item ortogonalidad;
+    \item proyecciones;
+    \item mínimos cuadrados;
+    \item descomposiciones ortogonales;
+    \item esperanza condicional como proyección en muchos contextos.
+\end{itemize}
+
+Por eso \(L^2\) es tan central en probabilidad, estadística e inferencia.
+
+\begin{tcolorbox}[colback=green!3!white,colframe=green!50!black,title=Lectura conceptual]
+\(L^1\) controla la existencia de la esperanza.  
+\(L^2\) agrega geometría: producto interno, ángulos, proyecciones.  
+Eso hace que \(L^2\) sea especialmente poderoso.
+\end{tcolorbox}
+
+\section{Ejemplo 1: uniforme en \([0,1]\)}
+
+Sea \(X\sim\mathrm{Unif}(0,1)\). Entonces \(P_X\) es la medida uniforme en \([0,1]\).
+
+Si tomamos \(g(x)=x^2\), el transporte dice:
+\[
+E[X^2]=\int_\Omega X(\omega)^2\,dP(\omega)=\int_0^1 x^2\,dx=\frac13.
+\]
+
+Más generalmente, para \(p\ge1\),
+\[
+E[|X|^p]=\int_0^1 x^p\,dx=\frac{1}{p+1}.
+\]
+
+Entonces \(X\in L^p(P)\) para todo \(p\ge1\).
+
+\section{Ejemplo 2: gaussiana estándar}
+
+Si \(X\sim N(0,1)\), entonces para una función medible \(g\),
+\[
+E[g(X)]=\int_{\mathbb R} g(x)\,\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\,dx,
+\]
+siempre que la integral tenga sentido.
+
+Este es simplemente el teorema del transporte escrito usando la ley gaussiana.
+
+Además, la normal estándar pertenece a \(L^p\) para todo \(p<\infty\), porque todos sus momentos finitos existen.
+
+\section{Ejemplo 3: una transformación}
+
+Sea \(X\sim\mathrm{Unif}(0,1)\) y define \(Y=\sqrt{X}\).
+
+Entonces la ley de \(Y\) es el pushforward de la ley de \(X\) por el mapa
+\[
+T(x)=\sqrt{x}.
+\]
+
+Es decir,
+\[
+P_Y=T_\#P_X.
+\]
+
+Y si queremos calcular \(E[Y]\), podemos hacerlo como
+\[
+E[Y]=E[\sqrt{X}]=\int_0^1 \sqrt{x}\,dx=\frac23.
+\]
+
+Aquí se ve claramente la lógica:
+\begin{itemize}
+    \item primero hay una ley en \([0,1]\);
+    \item luego una transformación \(T\);
+    \item la nueva ley es el pushforward;
+    \item el transporte permite calcular esperanzas de funciones de la variable transformada.
+\end{itemize}
+
+\section{Resumen final}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=black,title=Cadena lógica completa]
+Sea
+\[
+X:(\Omega,\mathcal F,P)\to(E,\mathcal E)
+\]
+medible. Entonces:
+
+\begin{enumerate}[label=\arabic*.]
+    \item La ley de \(X\) es el pushforward de \(P\) por \(X\):
+    \[
+    P_X=X_\#P,\qquad P_X(A)=P(X^{-1}(A)).
+    \]
+    
+    \item Para toda función medible \(g:E\to\mathbb R\), si \(g\ge0\) o \(g\in L^1(P_X)\),
+    \[
+    \int_\Omega g(X)\,dP=\int_E g\,dP_X.
+    \]
+    
+    \item En particular, si \(E=\mathbb R\) y \(g(x)=x\),
+    \[
+    E[X]=\int_{\mathbb R}x\,dP_X(x).
+    \]
+    
+    \item Para \(1\le p<\infty\),
+    \[
+    g\in L^p(P_X)\iff g\circ X\in L^p(P),
+    \]
+    y
+    \[
+    \|g\circ X\|_{L^p(P)}=\|g\|_{L^p(P_X)}.
+    \]
+    
+    \item El caso \(p=2\) es especial porque \(L^2\) es un espacio de Hilbert.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Qué deberías poder decir al terminar}
+
+Después de leer esta nota, la idea es que puedas decir con claridad:
+
+\begin{enumerate}[label=\arabic*.]
+    \item El pushforward es la medida inducida por una transformación.
+    \item La ley de una variable aleatoria es un pushforward.
+    \item El teorema del transporte permite pasar de integrar sobre \(\Omega\) a integrar sobre el espacio de valores.
+    \item Esa igualdad vale para funciones no negativas o integrables.
+    \item El transporte preserva la integrabilidad en \(L^p\).
+    \item \(L^1\) controla la esperanza y \(L^2\) agrega estructura geométrica.
+\end{enumerate}
+
+\begin{center}
+\textbf{Eso es entender el teorema del transporte a cabalidad.}
+\end{center}
+
+\end{document}
